@@ -23,10 +23,6 @@ github = "zsh-users/zsh-syntax-highlighting"
 [plugins.zsh-completions]
 github = "zsh-users/zsh-completions"
 
-[plugins.aliases]
-local = "~/.config/zsh"
-use = ["aliases.zsh"]
-apply = ["source"]
 # For example:
 #
 # [plugins.base16]
