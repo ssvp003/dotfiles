@@ -1,0 +1,132 @@
+scan_timeout = 1000
+
+# エディターの補完を設定スキーマに合わせて取得
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# シェルのプロンプトの間に空行を挿入する
+add_newline = true
+
+# 全体のレイアウト設定（左側と右側のプロンプト）
+format = """
+[](fg:#ffcd66)\
+$os\
+[ ](fg:#ffcd66 bg:#242936)\
+$directory\
+$rust\
+$python\
+$lua\
+[ ](bg:#242936)\
+[ ](fg:#242936)\
+$fill\
+[ ](fg:#73d0ff)\
+$time\
+[](fg:#73d0ff)\
+\n$character"""
+right_format = """
+${custom.full_path}\
+"""
+
+# OS
+[os]
+format = "[$symbol]($style)"
+style = 'fg:#242936 bg:#ffcd66'
+disabled = false
+[os.symbols]
+Macos = "   "
+Ubuntu = " 󰕈  "
+Windows = "   "
+Debian = "   "
+Arch = "   "
+Fedora = "   "
+Linux = "   "
+Kali = "   "
+Android = "   "
+
+# 現在のディレクトリ（末尾の1階層のみ、太字シアン）
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style)"
+style = 'fg:#ffcd66 bg:#242936'
+truncation_length = 1
+truncate_to_repo = false
+home_symbol = ' ~' # nf-costum-home
+read_only = " 󰑇  "
+read_only_style = 'fg:#d9be98 bg:#242936'
+
+# 右側プロンプト：現在のフルパス（青色）
+[custom.full_path]
+format = "[$output]($style)"
+command = "print -D $PWD"
+# Zshの%~と同じようにホームディレクトリを~に縮小表示します
+when = "true"
+style = 'fg:#55ffff'
+
+[fill]
+symbol = " "
+style = ""
+
+# 時刻（24時間表記 HH:MM、黄色）
+[time]
+disabled = false
+format = "[󰔛 $time]($style)"
+style = 'fg:#242936 bg:#73d0ff'
+time_format = "%R"
+
+# お好みの色に変更してください（現在はディレクトリと同じ太字シアン）
+[python]
+symbol = ' ' # nf-dev-python
+format = '[  ${symbol}${pyenv_prefix}(${version})]($style)'
+pyenv_version_name = false
+style = 'fg:#ffcd66 bg:#242936'
+
+[rust]
+symbol = " " # nf-dev-rust
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+# プロンプト記号（一般ユーザーは %、rootは #、太字白 + " >> "）
+[character]
+success_symbol = "[>>](bold white)"
+error_symbol = "[✗ >](bold red)"
+
+# ディレクトリ名が以下の「キー」と完全一致した時、対応するアイコン（スタイル付き）に置換します
+[directory.substitutions]
+# ホームディレクトリ（~）の時は家のアイコン
+"~" = " "
+# よくあるシステム・ユーザーディレクトリ
+"Desktop" = "  Desktop"
+"Workspace" = " Workspace"
+"workspace" = " workspace"
+"Downloads" = " Downloads"
+"Documents" = "󱔗 Documents"
+"Music" = " Music"
+"Pictures" = " Pictures"
+"Videos" = "  Videos"
+# 開発・プロジェクト関連
+"GitHub" = " GitHub"
+"github" = " github"
+"Projects" = " Projects"
+"src" = "  src"
+"build" = " build"
+"docker" = " docker"
+".config" = " .config"
+"C" = " C"
+"c++" = " C++"
+"C#" = " C#"
+"Python" = " Python"
+".git" = " .git"
+"Rust" = " Rust"
+"R" = " R"
+"ruby" = " Ruby"
+"HTML" = "󰌝 HTML"
+"html" = "󰌝 html"
+"CSS" = " CSS"
+"css" = " css"
+"JavaScript" = " JavaScript"
+"TypeScript" = " TypeScript"
+".vscode" = "  .vscode"
+"VSCode" = "  VSCode"
+
+# package モジュールを無効化してプロンプトから完全に非表示にする
+[package]
+disabled = true
+

@@ -1,0 +1,21 @@
+# g -> l でLazygitを起動
+[[mgr.prepend_keymap]]
+on = [ "g", "l" ]
+run = "plugin lazygit"
+desc = "lazygit"
+
+[[mgr.prepend_keymap]]
+on = "<Enter>"
+run = "plugin smart-enter"
+desc = "Enter the directory, or open the file"
+
+[[mgr.prepend_keymap]]
+on = "<Space>"
+run = "plugin toggle-pane max-preview"
+desc = "Toggle Preview"
+
+# d -> d でゴミ箱へ移動
+[[mgr.prepend_keymap]]
+on = [ "d", "d" ]
+run = "remove"
+desc = "Move selected file to the trash"

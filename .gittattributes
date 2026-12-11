@@ -1,0 +1,7 @@
+# 基本は全てLFに固定
+* text=auto eol=lf
+* .sh text eol=lf
+
+# Windows専用スクリプトのみCRLF
+*.bat text eol=crlf
+*.ps1 text eol=crlf

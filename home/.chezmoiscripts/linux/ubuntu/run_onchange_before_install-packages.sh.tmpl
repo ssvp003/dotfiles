@@ -1,0 +1,40 @@
+{{- if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "ubuntu") -}}
+#!/bin/bash
+set -euo pipefail
+
+# 1. パッケージ更新と必須ツールの導入
+sudo apt-get update
+sudo apt-get upgrade -y
+sudo apt-get install -y \
+  zsh \
+  language-pack-ja \
+  build-essential \
+  procps \
+  curl \
+  file \
+  git
+
+sudo update-locale LANG=ja_JP.UTF-8
+sudo timedatectl set-timezone Asia/Tokyo
+
+# 2. デフォルトシェルの変更
+ZSH_PATH="$(which zsh)"
+if [ "$SHELL" != "$ZSH_PATH" ]; then
+  sudo chsh -s "$ZSH_PATH" "$USER"
+fi
+
+# 3. Homebrewのインストール
+if ! command -v brew >/dev/null 2>&1 && [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://githubusercontent.com)"
+fi
+
+{{- if contains "microsoft" (lower .chezmoi.kernel.osrelease) }}
+# WSL専用処理
+echo "WSL環境用の処理を実行"
+{{- else }}
+# 実機専用処理
+echo "実機環境用の処理を実行"
+sudo apt install -y \
+  wezterm
+{{- end }}
+{{- end -}}

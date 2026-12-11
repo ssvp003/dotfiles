@@ -1,0 +1,52 @@
+# === OS ===
+# Windows以外の場合、以下のファイルを無視
+# Windowsでのみ使う設定
+{{- if ne .chezmoi.os "windows" }}
+Documents/
+AppData/
+{{- end }}
+
+# Linux以外の場合、以下のファイルを無視
+# Linuxでのみ使う設定
+{{- if ne .chezmoi.os "linux" }}
+.Brewfile
+.zshrc
+.config/starship.toml
+.config/fastfetch/
+.config/yazi/
+.config/nvim/
+{{- end }}
+
+
+# === App ==
+# micro
+.config/micro/backups/**
+.config/micro/buffers/**
+
+# lazygit
+AppData/Local/lazygit/state.yml
+AppData/Local/lazygit/development.log
+
+# yazi
+AppData/Roaming/yazi/state/**
+
+# PowerShell
+Documents/PowerShell/Modules/**
+Documents/PowerShell/Scripts/**
+Documents/PowerShell/PSReadLine/**
+AppData/Local/Microsoft/Windows/PowerShell/**
+AppData/Roaming/Microsoft/Windows/PowerShell/**
+
+# Rainmeter
+AppData/Roaming/Rainmeter/Rainmeter.log
+AppData/Roaming/Rainmeter/Rainmeter.stats
+AppData/Roaming/Rainmeter/Rainmeter.exe
+AppData/Roaming/Rainmeter/Rainmeter.data
+AppData/Roaming/Rainmeter/Plugins/**
+AppData/Roaming/Rainmeter/@Vault/**
+AppData/Roaming/Rainmeter/@Backup/**
+AppData/Roaming/Rainmeter/**/*.bak
+AppData/Roaming/Rainmeter/**/*.tmp
+AppData/Roaming/Rainmeter/Layouts/**
+AppData/Roaming/Rainmeter/Updates/**
+

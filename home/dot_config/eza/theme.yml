@@ -1,0 +1,133 @@
+
+filenames:
+  # Just change the icon glyph
+  .config:
+    icon:
+      glyph:  
+  .aws:
+    icon:
+      glyph: 󰸏 
+  .git:
+    icon:
+      glyph:  
+  .azure:
+    icon:
+      glyph:  
+  .docker:
+    icon:
+      glyph:  
+  .dotnet:
+    icon:
+      glyph:  
+  dotnet:
+    icon:
+      glyph:  
+  .vscode:
+    icon:
+      glyph:  
+  .vscode-shared:
+    icon:
+      glyph:  
+  vscode-remote-wsl:
+    icon:
+      glyph:  
+  .codeium:
+    icon:
+      glyph:  
+  .copilot:
+    icon:
+      glyph:  
+  .claude:
+    icon:
+      glyph:  
+  Obsidian:
+    icon:
+      glyph:  
+  obsidian:
+    icon:
+      glyph:  
+  .obsidian:
+    icon:
+      glyph:  
+  PowerShell:
+    icon:
+      glyph: 󰨊 
+  Powershell:
+    icon:
+      glyph: 󰨊 
+  powershell:
+    icon:
+      glyph: 󰨊 
+  Python:
+    icon:
+      glyph:  
+  python:
+    icon:
+      glyph:  
+  Blender:
+    icon:
+      glyph:  
+  blender:
+    icon:
+      glyph:  
+  .blender:
+    icon:
+      glyph:  
+  MuseScore4:
+    icon:
+      glyph:  
+  
+  
+  
+file_type:
+  #image: {icon: {glyph:  }}
+  #video
+  #music
+  #crypto
+  #document
+  #compressed
+  #temp
+  #compiled
+  #build
+  #source: {icon: {glyph:  }}
+
+extensions:
+  rs:
+    icon:
+      glyph: 󱘗 
+  c:
+    icon:
+      glyph:  
+  cpp:
+    icon:
+      glyph:  
+  cs:
+    icon:
+      glyph:  
+  css:
+    icon:
+      glyph:  
+  html:
+    icon:
+      glyph: 󰌝 
+  node:
+    icon:
+      glyph:  
+  json:
+    icon:
+      glyph:  
+  git:
+    icon:
+      glyph:  
+  ps1:
+    icon:
+      glyph: 󰨊 
+  gitignore:
+    icon:
+      glyph:  
+  py:
+    icon:
+      glyph:  
+  mscz:
+    icon:
+      glyph:  

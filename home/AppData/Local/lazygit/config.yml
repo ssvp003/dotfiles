@@ -1,0 +1,37 @@
+os:
+  editPreset: "nvim-remote"
+git:
+  diffRenderers:
+    - colorArg: always
+      command: delta --dark --syntax-theme="Sublime Snazzy" --paging=never --line-numbers {{if gt .width 140}}--side-by-side{{end}}
+gui:
+  language: 'ja'
+  border: 'rounded'
+  sidePanelWidth: 0.33
+  showIcons: true # Nerd Fonts
+  theme:
+    activeBorderColor:
+      - '#ffcc66' # ayuアクセント（ゴールド/オレンジ）
+      - 'bold'
+    inactiveBorderColor:
+      - '#5c6773' # コメント等の落ち着いたグレー
+    optionsTextColor:
+      - '#707a8c' # 選択肢テキスト
+    selectedLineBgColor:
+      - '#242936' # 少し明るめの背景色（選択行用）
+    selectedRangeBgColor:
+      - '#242936'
+    cherryPickedCommitFgColor:
+      - '#e6b450'
+    cherryPickedCommitBgColor:
+      - '#ffb454'
+    markedBaseCommitColor:
+      - '#e6b450'
+    unstagedChangesColor:
+      - '#f07178' # 削除/未ステージ（サーモンレッド）
+    defaultFgColor:
+      - '#cccac2' # メインの文字色（薄いグレー）
+# 3. パフォーマンス向上
+refresher:
+  refreshInterval: 10 # 自動更新間隔(秒)
+  fetchInterval: 60 # fetch間隔(秒)

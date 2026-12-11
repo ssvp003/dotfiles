@@ -1,0 +1,134 @@
+colors:
+  # Ayu Mirage 公式カラーパレット
+  bg: '242936'
+  fg: 'cccac2'
+  fg_idle: '707a8c'
+  comment: '5c6773'
+
+  red: 'f28779'        # syntax.markup / error系
+  dark_red: 'ff3333'   # common.error
+  orange: 'ffa759'     # syntax.keyword
+  yellow: 'ffd580'     # syntax.func
+  accent: 'ffcc66'     # common.accent
+  green: 'bae67e'      # syntax.string
+  cyan: '95e6cb'       # syntax.regexp
+  blue: '73d0ff'       # syntax.tag / entity
+  purple: 'd4bfff'     # syntax.constant
+
+core:
+  normal_text: {}
+  regular_file: {}
+  reset_to_normal: {}
+
+  directory:
+    foreground: blue
+    font-style: bold
+
+  symlink:
+    foreground: cyan
+
+  multi_hard_link: {}
+
+  fifo:
+    foreground: bg
+    background: yellow
+
+  socket:
+    foreground: bg
+    background: purple
+
+  door:
+    foreground: bg
+    background: purple
+
+  block_device:
+    foreground: yellow
+    background: bg
+    font-style: bold
+
+  character_device:
+    foreground: orange
+    background: bg
+    font-style: bold
+
+  broken_symlink:
+    foreground: dark_red
+    font-style: bold
+
+  missing_symlink_target:
+    foreground: dark_red
+    font-style: bold
+
+  setuid:
+    foreground: bg
+    background: red
+
+  setgid:
+    foreground: bg
+    background: orange
+
+  file_with_capability: {}
+
+  sticky_other_writable:
+    foreground: bg
+    background: green
+
+  other_writable:
+    foreground: bg
+    background: blue
+
+  sticky:
+    foreground: bg
+    background: purple
+
+  executable_file:
+    foreground: green
+    font-style: bold
+
+text:
+  special:
+    foreground: accent
+    font-style: bold
+
+  todo:
+    foreground: orange
+    font-style: bold
+
+  licenses:
+    foreground: fg_idle
+
+  configuration:
+    foreground: yellow
+
+  other:
+    foreground: fg
+
+markup:
+  foreground: yellow
+
+programming:
+  source:
+    foreground: blue
+
+  tooling:
+    foreground: cyan
+
+    continuous-integration:
+      foreground: green
+
+media:
+  foreground: purple
+
+office:
+  foreground: orange
+
+archives:
+  foreground: red
+
+executable:
+  foreground: green
+  font-style: bold
+
+unimportant:
+  foreground: comment
+

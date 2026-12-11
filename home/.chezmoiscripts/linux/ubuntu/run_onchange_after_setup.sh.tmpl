@@ -1,0 +1,37 @@
+{{- if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "ubuntu") -}}
+#!/bin/bash
+set -euo pipefail
+
+# .Brewfile や sheldon 設定が変更された際にも再実行させるためのハッシュコメント
+# Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
+# Sheldon hash: {{ include "dot_config/sheldon/plugins.toml" | sha256sum }}
+
+# 1. PATHの確保（非対話シェルであるbash内でもbrew等を認識させるため）
+if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+
+# 2. Brewfileの実行
+BREWFILE="$HOME/.Brewfile"
+if [ -f "$BREWFILE" ]; then
+  echo "Installing Homebrew packages from $BREWFILE..."
+  brew bundle --file="$BREWFILE"
+else
+  echo "Warning: $BREWFILE not found."
+fi
+
+# 3. sheldon lock の実行
+if command -v sheldon >/dev/null 2>&1; then
+  echo "Running sheldon lock..."
+  sheldon lock
+else
+  echo "Warning: sheldon command not found."
+fi
+
+# 4. (任意) zsh設定の事前コンパイルや確認
+if command -v zsh >/dev/null 2>&1 && [ -f "$HOME/.zshrc" ]; then
+  echo "Zsh configuration is ready."
+fi
+source ~/.zshrc
+
+{{- end -}}

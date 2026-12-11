@@ -1,0 +1,130 @@
+# : Manager {{{
+[mgr]
+cwd = { fg = "#73d0ff", bold = true }
+
+# 検索・フィルター
+find_keyword  = { fg = "#ffcc66", bold = true, italic = true, underline = true }
+find_position = { fg = "#d4bfff", bg = "reset", bold = true, italic = true }
+
+# シンボリックリンク
+symlink_target = { fg = "#95e6cb", italic = true }
+
+# マーカー（選択・コピー・切り取り）
+marker_copied   = { fg = "#bae67e", bg = "#bae67e" }
+marker_cut      = { fg = "#f28779", bg = "#f28779" }
+marker_marked   = { fg = "#73d0ff", bg = "#73d0ff" }
+marker_selected = { fg = "#ffcc66", bg = "#ffcc66" }
+
+# カウント表示
+count_copied   = { fg = "#1f2430", bg = "#bae67e" }
+count_cut      = { fg = "#1f2430", bg = "#f28779" }
+count_selected = { fg = "#1f2430", bg = "#ffcc66" }
+
+# 枠線
+border_symbol = "│"
+border_style  = { fg = "#5c6773" }
+# : }}}
+
+# : Indicator {{{
+[indicator]
+current = { fg = "#1f2430", bg = "#ffcc66", bold = true }
+preview = { fg = "#cbccc6", bg = "#232834" }
+# : }}}
+
+# : Tabs {{{
+[tabs]
+active   = { fg = "#1f2430", bg = "#ffcc66", bold = true }
+inactive = { fg = "#707a8c", bg = "#232834" }
+# : }}}
+
+# : Mode {{{
+[mode]
+normal_main = { fg = "#1f2430", bg = "#ffcc66", bold = true }
+normal_alt  = { fg = "#ffcc66", bg = "#232834" }
+
+select_main = { fg = "#1f2430", bg = "#73d0ff", bold = true }
+select_alt  = { fg = "#73d0ff", bg = "#232834" }
+
+unset_main  = { fg = "#1f2430", bg = "#f28779", bold = true }
+unset_alt   = { fg = "#f28779", bg = "#232834" }
+# : }}}
+
+# : Status {{{
+[status]
+overall   = { fg = "#cbccc6", bg = "#232834" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+perm_type  = { fg = "#73d0ff" }
+perm_read  = { fg = "#bae67e" }
+perm_write = { fg = "#f28779" }
+perm_exec  = { fg = "#ffcc66" }
+perm_sep   = { fg = "#5c6773" }
+
+progress_label  = { fg = "#cbccc6", bold = true }
+progress_normal = { fg = "#73d0ff", bg = "#232834" }
+progress_error  = { fg = "#f28779", bg = "#232834" }
+# : }}}
+
+# : Which / Confirm / Input / Pick / Notify / Help {{{
+[which]
+mask            = { bg = "#171b24" }
+cand            = { fg = "#95e6cb" }
+rest            = { fg = "#5c6773" }
+desc            = { fg = "#d4bfff" }
+separator_style = { fg = "#5c6773" }
+
+[confirm]
+border  = { fg = "#ffcc66" }
+title   = { fg = "#ffcc66", bold = true }
+content = { fg = "#cbccc6" }
+list    = { fg = "#73d0ff" }
+btn_yes = { fg = "#1f2430", bg = "#bae67e", bold = true }
+btn_no  = { fg = "#cbccc6", bg = "#232834" }
+
+[input]
+border   = { fg = "#73d0ff" }
+title    = { fg = "#73d0ff" }
+value    = { fg = "#cbccc6" }
+selected = { bg = "#33415e" }
+
+[pick]
+border   = { fg = "#ffcc66" }
+active   = { fg = "#ffcc66", bold = true }
+inactive = { fg = "#cbccc6" }
+
+[notify]
+title_info  = { fg = "#95e6cb" }
+title_warn  = { fg = "#ffcc66" }
+title_error = { fg = "#f28779" }
+
+[help]
+on      = { fg = "#95e6cb" }
+run     = { fg = "#d4bfff" }
+desc    = { fg = "#cbccc6" }
+hovered = { bg = "#33415e", bold = true }
+footer  = { fg = "#1f2430", bg = "#cbccc6" }
+# : }}}
+
+# : Filetype {{{
+[filetype]
+rules = [
+  # メディア
+  { mime = "image/*", fg = "#d4bfff" },
+  { mime = "{audio,video}/*", fg = "#ffcc66" },
+
+  # アーカイブ
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,x-arc,x-bzip*,x-lzh*,x-tar}", fg = "#f28779" },
+
+  # ドキュメント
+  { mime = "application/{pdf,doc,rtf}", fg = "#95e6cb" },
+
+  # 実行ファイル
+  { url = "*", is = "exec", fg = "#bae67e", bold = true },
+
+  # ディレクトリ・通常ファイル
+  { url = "*/", fg = "#73d0ff", bold = true },
+  { url = "*", fg = "#cbccc6" },
+]
+# : }}}
+

@@ -1,0 +1,33 @@
+[mgr]
+show_hidden = true
+sort_dir_first = true
+sort_by = "natural"
+
+# git連携
+[[plugin.prepend_fetchers]]
+group = "git"
+url = "*"
+run = "git"
+
+[[plugin.prepend_fetchers]]
+group = "git"
+url = "*/"
+run = "git"
+
+# テキストエディタ
+[opener]
+edit = [
+  { run = 'nvim %s', block = true, desc = "Neovim" },
+]
+
+# Plugin
+[plugin]
+prepend_previewers = [
+  { mime = "text/*", run = "bat" },
+  { mime = "*/xml", run = "bat" },
+  { mime = "*/javascript", run = "bat" },
+  { mime = "*/x-wine-extension-ini", run = "bat" },
+  { url = "*.md", run = "bat" },
+  { url = "*.json", run = "bat" },
+  { url = "*.toml", run = "bat" },
+]

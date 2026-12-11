@@ -1,0 +1,45 @@
+{{ if eq .chezmoi.os "windows" -}}
+# self-elevate (管理者権限が必要な場合、ダイアログを表示)
+if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
+{
+    Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"" -Verb RunAs
+    Read-Host "Press Enter to exit"
+    Exit
+}
+
+Write-Host "Installing Windows packages via winget..."
+
+# インストールするwingetのIDリスト
+$apps = @(
+    "Rainmeter.Rainmeter",
+    "Vivaldi.Vivaldi",
+    "Spotify.Spotify",
+    "FxSound.FxSound",
+    "Obsidian.Obsidian",
+    "Bitwarden.Bitwarden",
+    "Git.Git",
+    "dandavison.delta",
+    "Google.GoogleDrive",
+    "PDFMarin.PDFMarin",
+    "sxyazi.yazi",
+    "tree-sitter.tree-sitter-cli",
+    "ajeetdsouza.zoxide",
+    "Neovim.Neovim",
+    "JesseDuffield.lazygit",
+    "BurntSushi.ripgrep.MSVC",
+    "sharkdp.fd",
+    "Clement.bottom",
+    "wez.wezterm",
+    "svenstaro.genact",
+    "Microsoft.VisualStudioCode",
+    "Microsoft.PowerShell",
+    "Microsoft.PowerToys",
+    "Microsoft.Edit"
+)
+
+foreach ($app in $apps)
+{
+    Write-Host "Installing $app..."
+    winget install --id $app --silent --accept-source-agreements --accept-package-agreements --no-upgrade
+}
+{{ end -}}
