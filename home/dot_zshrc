@@ -6,10 +6,7 @@ compinit
 setopt correct
 setopt hist_ignore_dups 
 
-if command -v rusty-rain &> /dev/null && command -v fastfetch &> /dev/null;
-then
-    fastfetch
-fi
+fastfetch
 
 # 初期化処理
 eval "$(starship init zsh)"
