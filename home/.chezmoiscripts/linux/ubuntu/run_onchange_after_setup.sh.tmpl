@@ -12,7 +12,7 @@ if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
 fi
 
 # 2. Brewfileの実行
-BREWFILE="$HOME/.Brewfile"
+BREWFILE="$HOME/Brewfile"
 if [ -f "$BREWFILE" ]; then
   echo "Installing Homebrew packages from $BREWFILE..."
   brew bundle --file="$BREWFILE"
