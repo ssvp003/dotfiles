@@ -23,7 +23,19 @@ brew "bitwarden-cli"
 
 if OS.mac?
   # macOS
+  cask "vivaldi"
+  cask "wezterm"
+  cask "bitwarden"
+  cask "google-drive"
+  cask "obsidian"
+  cask "spotify"
+  cask "drawio"
+  cask "artcraft-launcher"
   cask "visual-studio-code"
+  cask "font-plemol-jp-nf"
+  cask "font-plemol-jp-hs"
+  cask "lm-studio"
+  cask "lm-studio-bionic"
 elsif OS.linux?
   # Linux
 end
