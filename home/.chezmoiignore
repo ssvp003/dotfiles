@@ -9,7 +9,7 @@ AppData/
 # Linux以外の場合、以下のファイルを無視
 # Linuxでのみ使う設定
 {{- if ne .chezmoi.os "linux" }}
-.Brewfile
+Brewfile
 .zshrc
 .config/starship.toml
 .config/fastfetch/

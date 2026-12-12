@@ -19,3 +19,11 @@ brew "bottom"
 brew "dust"
 brew "procs"
 brew "genact"
+brew "bitwarden-cli"
+
+if OS.mac?
+  # macOS
+  cask "visual-studio-code"
+elsif OS.linux?
+  # Linux
+end
