@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # .Brewfile や sheldon 設定が変更された際にも再実行させるためのハッシュコメント
-# Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
 # Sheldon hash: {{ include "dot_config/sheldon/plugins.toml" | sha256sum }}
 
 # 1. PATHの確保（非対話シェルであるbash内でもbrew等を認識させるため）
