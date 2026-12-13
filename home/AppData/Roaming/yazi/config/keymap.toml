@@ -14,6 +14,21 @@ on = "<Space>"
 run = "plugin toggle-pane max-preview"
 desc = "Toggle Preview"
 
+[[mgr.prepend_keymap]]
+on = "u"
+run = "undo"
+desc = "戻る"
+
+[[mgr.prepend_keymap]]
+on = "?"
+run = "help"
+desc = "ヘルプ"
+
+[[mgr.prepend_keymap]]
+on = ":"
+run = "shell --interactive"
+desc = "コマンドプロンプトを開く"
+
 # d -> d でゴミ箱へ移動
 [[mgr.prepend_keymap]]
 on = [ "d", "d" ]

@@ -3,7 +3,7 @@ os:
 git:
   diffRenderers:
     - colorArg: always
-      command: delta --dark --syntax-theme="Sublime Snazzy" --paging=never --line-numbers {{if gt .width 140}}--side-by-side{{end}}
+      command: delta --true-color=auto --dark --side-by-side --syntax-theme="Sublime Snazzy" --paging=never --line-numbers
 gui:
   language: 'ja'
   border: 'rounded'

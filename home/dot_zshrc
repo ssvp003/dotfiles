@@ -1,38 +1,52 @@
-# .zshrc
-
-autoload -Uz compinit
-compinit
-
-setopt correct
-setopt hist_ignore_dups 
-
-# alias
-alias ls="eza --icons --git"
-alias tree="eza --tree --all --icons"
-alias act="genact"
-alias cat="bat --paging=never"
-alias top="btm"
-alias ps="procs"
-alias du="dust"
-alias ping="gping"
-
-fastfetch
-
-# 初期化処理
-eval "$(starship init zsh)"
-eval "$(zoxide init --cmd cd zsh)"
-# sheldonが存在する場合のみ初期化
-if command -v sheldon >/dev/null 2>&1; then
-  eval "$(sheldon source)"
-fi
-# Homebrewのパス設定（Linux / macOS 両対応）
-if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+# ==========================================
+# 1. PATH・環境変数の設定
+# ==========================================
+# Homebrewのパス設定 (Linux / macOS 両対応)
+if [ -x "/home/linuxbrew/.linuxbrew/bin/brew" ]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-elif [ -x /opt/homebrew/bin/brew ]; then
+elif [ -x "/opt/homebrew/bin/brew" ]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [ -x /usr/local/bin/brew ]; then
+elif [ -x "/usr/local/bin/brew" ]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
+
+# ==========================================
+# 2. Zsh 基本オプション・補完設定
+# ==========================================
+autoload -Uz compinit
+if [ -n "${ZDOTDIR:-$HOME}/.zcompdump"(#qN.mh+24) ];
+then
+  compinit
+else
+  compinit -C
+fi
+
+setopt correct          # コマンドのスペルミスを訂正
+setopt hist_ignore_dups # 直前と同じコマンドを履歴に残さない
+
+# ==========================================
+# 3. 各種ツールの初期化処理
+# ==========================================
+eval "$(sheldon source)"
+eval "$(starship init zsh)"
+eval "$(zoxide init --cmd cd zsh)"
+
+# ==========================================
+# 4. Alias
+# ==========================================
+alias ls='eza --icons --git'
+alias tree='eza --tree --all --icons'
+alias act='genact'
+alias cat='bat --paging=never'
+alias top='btm'
+alias ps='procs'
+alias du='dust'
+alias ping='gping'
+
+# ==========================================
+# 5. 起動時実行コマンド
+# ==========================================
+fastfetch
