@@ -1,6 +1,22 @@
+{{- /* OSやWSL環境の自動判定 */ -}}
+{{- $isWSL := false -}}
+{{- if eq.chezmoi.os "linux" -}}
+{{-   if (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+{{-     $isWSL = true -}}
+{{-   end -}}
+{{- end -}}
+
 [git]
+  autoAdd = true
   autoCommit = true
   autoPush = true
+
+[edit]
+  command = "nvim"
+
+[merge]
+  command = "nvim"
+  args = ["-d", "{{ .Destination }}", "{{ .Source }}", "{{ .Target }}"]
 
 [interpreters.ps1]
   command = "pwsh"
@@ -8,3 +24,11 @@
 
 [bitwarden]
   unlock = "auto"
+
+{{- if eq.chezmoi.os "windows" }}
+[cd]
+  command = "pwsh"
+{{- end }}
+
+[data]
+  isWSL = {{ $isWSL }}

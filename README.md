@@ -1,4 +1,7 @@
 # dotfiles
+This repository are managing my tools config files.
+My using manager is [chezmoi](https://github.com/twpayne/chezmoi).
+
 ## Quick Setup
 ### macOS
 ```sh
@@ -27,7 +30,11 @@ cd ~/Documents/WinGet
 
 ## Update
 ```sh
-# 最新設定を取り込む
-chezmoi git pull
+# pull & apply
 chezmoi update
+```
+
+```sh
+# Not apply
+chezmoi git pull
 ```
