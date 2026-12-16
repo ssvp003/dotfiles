@@ -15,6 +15,15 @@ $directory\
 $rust\
 $python\
 $lua\
+$c\
+$cpp\
+$cmake\
+$java\
+$nodejs\
+$golang\
+$rlang\
+$ruby\
+$typescript\
 [ ](bg:#242936)\
 [ ](fg:#242936)\
 $fill\
@@ -48,7 +57,7 @@ format = "[$path]($style)[$read_only]($read_only_style)"
 style = 'fg:#ffcd66 bg:#242936'
 truncation_length = 1
 truncate_to_repo = false
-home_symbol = ' ~' # nf-costum-home
+home_symbol = '󰋜 ~' # nf-costum-home
 read_only = " 󰑇  "
 read_only_style = 'fg:#d9be98 bg:#242936'
 
@@ -71,27 +80,77 @@ format = "[󰔛 $time]($style)"
 style = 'fg:#242936 bg:#73d0ff'
 time_format = "%R"
 
-# お好みの色に変更してください（現在はディレクトリと同じ太字シアン）
-[python]
-symbol = ' ' # nf-dev-python
-format = '[  ${symbol}${pyenv_prefix}(${version})]($style)'
-pyenv_version_name = false
-style = 'fg:#ffcd66 bg:#242936'
-
-[rust]
-symbol = " " # nf-dev-rust
-format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
-style = 'fg:#ffcd66 bg:#242936'
-
 # プロンプト記号（一般ユーザーは %、rootは #、太字白 + " >> "）
 [character]
 success_symbol = "[>>](bold white)"
 error_symbol = "[✗ >](bold red)"
 
+# 言語
+[python]
+symbol = ' ' # nf-seti-python
+format = '[  ${symbol}${pyenv_prefix}(${version})]($style)'
+pyenv_version_name = false
+style = 'fg:#ffcd66 bg:#242936'
+
+[rust]
+symbol = " " # nf-seti-rust
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[lua]
+symbol = ' ' # nf-dev-lua
+format = '[  $symbol$version]($style)'
+style = 'fg:#ffcd66 bg:#242936'
+
+[c]
+symbol = " " # nf-costum-c
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[cpp]
+symbol = " " # nf-costum-cpp
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[cmake]
+symbol = " " # nf-dev-cmake
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[java]
+symbol = " " # nf-dev-java
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[nodejs]
+symbol = " " # nf-dev-nodejs
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[golang]
+symbol = " " # nf-seti-go
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[rlang]
+symbol = " " # nf-seti-r
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[ruby]
+symbol = " " # nf-costum-ruby
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+[typescript]
+symbol = " " # nf-seti-tsconfig
+format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
+style = 'fg:#ffcd66 bg:#242936'
+
+
+
 # ディレクトリ名が以下の「キー」と完全一致した時、対応するアイコン（スタイル付き）に置換します
 [directory.substitutions]
-# ホームディレクトリ（~）の時は家のアイコン
-"~" = " "
 # よくあるシステム・ユーザーディレクトリ
 "Desktop" = "  Desktop"
 "Workspace" = " Workspace"
