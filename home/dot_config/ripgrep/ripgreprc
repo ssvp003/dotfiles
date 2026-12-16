@@ -3,3 +3,9 @@
 
 # 必要なときだけ PCRE2 エンジンに切り替える
 --engine=auto
+
+# 日本語（Shift_JISなど）のファイルが混在する場合の自動判別
+--encoding=auto
+
+# --hidden を有効にした際に .git フォルダまで検索しないよう除外
+--glob=!.git/*

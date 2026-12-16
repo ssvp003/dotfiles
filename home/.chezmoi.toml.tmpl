@@ -6,7 +6,6 @@
 {{-   end -}}
 {{- end -}}
 
-mode = "symlink"
 [git]
   autoAdd = true
   autoCommit = true
@@ -17,7 +16,7 @@ mode = "symlink"
 
 [merge]
   command = "nvim"
-  args = ["-d", "{{ `{{ .Destination }}` }}", "{{ `{{ .Source }}` }}", "{{ `{{ .Target }}` }}"]
+  args = ["-d", "{{ "{{ .Destination }}" }}", "{{ "{{ .Source }}" }}", "{{ "{{ .Target }}" }}"]
 
 [interpreters.ps1]
   command = "pwsh"

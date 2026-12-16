@@ -4,45 +4,51 @@ vim.g.maplocalleader = " "
 
 -- KeyMaps
 local map = vim.keymap.set
-map("n", "<Leader>w", "<cmd>write<CR>", { desc = "Write" })
-map("n", "q", "<cmd>quit<CR>", { desc = "Quit" })
-map("n", "<Leader>q", "<cmd>quit<CR>", { desc = "Quit" })
-map("n", "<cmd>:", function() Snacks.input.input() end, { desc = "cmd"})
-map("n", "<Leader>s", function() Snacks.picker.smart() end, { desc = "Smart Search" })
-map("n", "<Leader>;", function() Snacks.dashboard() end, { desc = "Dashboard" })
+local normal = "n"
+local visual = "x"
+local select = { "n", "x" }
+local terminal = "t"
+
+map(normal, "<Leader>w", "<cmd>write<CR>", { desc = "Write" })
+map(normal, "q", "<cmd>quit<CR>", { desc = "Quit" })
+map(normal, "<Leader>q", "<cmd>quit<CR>", { desc = "Quit" })
+map(normal, "<cmd>:", function() Snacks.input.input() end, { desc = "cmd"})
+map(normal, "<Leader>s", function() Snacks.picker.smart() end, { desc = "Smart Search" })
+map(normal, "<Leader>;", function() Snacks.dashboard() end, { desc = "Dashboard" })
 
 -- Help
-map("n", "<Leader>hh", function() Snacks.picker.help() end, { desc = "Help" })
-map("n", "<Leader>hk", function() Snacks.picker.keymaps() end, { desc = "Keymaps" })
-map("n", "<Leader>hd", "<cmd>help<CR>", { desc = "Documents" })
+map(normal, "<Leader>hh", function() Snacks.picker.help() end, { desc = "Help" })
+map(normal, "<Leader>hk", function() Snacks.picker.keymaps() end, { desc = "Keymaps" })
+map(normal, "<Leader>hd", "<cmd>help<CR>", { desc = "Documents" })
 
 -- Align
-map({ "n", "x" }, "<Leader>as", function() require("mini.splitjoin").toggle() end, { desc = "Split" })
+map(select, "<Leader>as", function() require("mini.splitjoin").toggle() end, { desc = "Split" })
 
 -- File
-map("n", "<Leader>fe", "<cmd>Yazi<CR>", { desc = "Explorer" })
-map("n", "<Leader>ff", function() Snacks.picker.files() end, { desc = "Find" })
-map("n", "<Leader>fg", function() Snacks.picker.grep() end, { desc = "Grep" })
-map("n", "<Leader>fb", function() Snacks.picker.buffer() end, { desc = "Buffer" })
-map("n", "<Leader>fh", function() require("mini.pick").builtin.help() end, { desc = "Help" })
-map({ "n", "x" }, "<Leader>ar", function() require("mini.align").operator({ preview = true, modifiers = { justify = "right", }, }) end, { desc = "Right" })
-map({ "n", "x" }, "<Leader>al", function() require("mini.align").operator({ preview = true, modifiers = { justify = "left", }, }) end, { desc = "Left" })
+map(normal, "<Leader>fe", "<cmd>Yazi<CR>", { desc = "Explorer" })
+map(normal, "<Leader>ff", function() Snacks.picker.files() end, { desc = "Find" })
+map(normal, "<Leader>fg", function() Snacks.picker.grep() end, { desc = "Grep" })
+map(normal, "<Leader>fb", function() Snacks.picker.buffer() end, { desc = "Buffer" })
+map(normal, "<Leader>fh", function() require("mini.pick").builtin.help() end, { desc = "Help" })
+map(select, "<Leader>ar", function() require("mini.align").operator({ preview = true, modifiers = { justify = "right", }, }) end, { desc = "Right" })
+map(select, "<Leader>al", function() require("mini.align").operator({ preview = true, modifiers = { justify = "left", }, }) end, { desc = "Left" })
 
 -- Git
-map("n", "<Leader>gg", ":Git", { desc = "Git Command" })
-map("n", "<Leader>gs", function() Snacks.picker.git_status() end, { desc = "Status" })
-map("n", "<Leader>gc", "<CMD>Git commit<CR>", { desc = "Commit" })
-map("n", "<Leader>gl", function() Snacks.lazygit() end, { desc = "Lazygit" })
-map("n", "<Leader>gh", function() Snacks.picker.git_log() end, { desc = "History" })
-map("n", "<Leader>gp", function() require("mini.diff").toggle_overlay(0) end, { desc = "Preview" })
-map({ "n", "x" }, "<Leader>gr", function() require("mini.diff").operator("reset") end, { desc = "Reset Hunk" })
-map({ "n", "x" }, "<Leader>ga", function() require("mini.diff").operator("apply") end, { desc = "Apply Hunk" })
-map("n", "]c", function() require("mini.diff").goto_hunk("next") end, { desc = "Next Git Hunk" })
-map("n", "[c", function() require("mini.diff").goto_hunk("prev") end, { desc = "Prev Git Hunk" })
+map(normal, "<Leader>gg", ":Git", { desc = "Git Command" })
+map(normal, "<Leader>gs", function() Snacks.picker.git_status() end, { desc = "Status" })
+map(normal, "<Leader>gc", "<CMD>Git commit<CR>", { desc = "Commit" })
+map(normal, "<Leader>gl", function() Snacks.lazygit() end, { desc = "Lazygit" })
+map(normal, "<Leader>gh", function() Snacks.picker.git_log() end, { desc = "History" })
+map(normal, "<Leader>gp", function() require("mini.diff").toggle_overlay(0) end, { desc = "Preview" })
+map(select, "<Leader>gr", function() require("mini.diff").operator("reset") end, { desc = "Reset Hunk" })
+map(select, "<Leader>ga", function() require("mini.diff").operator("apply") end, { desc = "Apply Hunk" })
+map(normal, "]c", function() require("mini.diff").goto_hunk("next") end, { desc = "Next Git Hunk" })
+map(normal, "[c", function() require("mini.diff").goto_hunk("prev") end, { desc = "Prev Git Hunk" })
 
 -- Notify
-map("n", "<Leader>nh", function() Snacks.notifier.show_history() end, { desc = "History" })
-map("n", "<Leader>nd", function() Snacks.notifier.hide() end, { desc = "Dismiss All" })
+map(normal, "<Leader>unh", function() Snacks.notifier.show_history() end, { desc = "History" })
+map(normal, "<Leader>und", function() Snacks.notifier.hide() end, { desc = "Dismiss All" })
+map(normal, "<Leader>ut", function() vim.wo.relativenumber = not vim.wo.relativenumber end, { desc = "Toggle Line Number" })
 
 -- Terminal
 map({"n", "t"}, "<Leader>t", function() Snacks.terminal.toggle() end, { desc = "Terminal" })
@@ -91,6 +97,10 @@ map("n", "<M-Right>", function() require("mini.move").move_line("right") end, { 
 map("n", "<M-Up>", function() require("mini.move").move_line("up") end, { desc = "行を上に移動" })
 map("n", "<M-Down>", function() require("mini.move").move_line("down") end, { desc = "行を下に移動" })
 
+map({ "n", "x", "o" }, "<Leader>jw", function() require("mini.jump2d").start(require("mini.jump2d").builtin_opts.word_start) end, { desc = "単語の先頭へ移動" })
+map({ normal, visual, "o"}, "<Leader>jt", "gg", { desc = "先頭へ移動" })
+map({ normal, visual, "o"}, "<Leader>jb", "G", { desc = "末尾へ移動" })
+
 
 -- Edit
 map("n", "<Leader>er", function() require("rip-substitute").sub() end, { desc = "Replace" })
@@ -105,13 +115,11 @@ return {
         { mode = "n", keys = "<Leader>l", desc = "LSP" },
         { mode = "n", keys = "<Leader>lg", desc = "Go to" },
         { mode = "n", keys = "<Leader>s", desc = "Search" },
-        { mode = "n", keys = "<Leader>a", desc = "Align" },
+        { mode = select, keys = "<Leader>a", desc = "Align" },
         { mode = "n", keys = "<Leader>e", desc = "Edit" },
-        { mode = "n", keys = "<Leader>g", desc = "Git" },
-        { mode = "n", keys = "<Leader>n", desc = "Notify" },
-
-        -- Visual mode
-        { mode = "x", keys = "<Leader>a", desc = "Align" },
-        { mode = "x", keys = "<Leader>g", desc = "Git" },
+        { mode = select, keys = "<Leader>g", desc = "Git" },
+        { mode = normal, keys = "<Leader>u", desc = "UI"},
+        { mode = "n", keys = "<Leader>un", desc = "Notify" },
+        { mode = {"n", "x", "o"}, keys = "<Leader>j", desc = "Jump" },
     },
 }
