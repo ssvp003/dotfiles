@@ -45,6 +45,9 @@ alias top='btm'
 alias ps='procs'
 alias du='dust'
 alias ping='gping'
+alias find='fd'
+alias grep='rg'
+alias od='hexyl'
 
 # ==========================================
 # 5. 起動時実行コマンド
