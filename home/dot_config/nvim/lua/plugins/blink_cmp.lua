@@ -66,8 +66,8 @@ return {
                     score_offset = -5,
                     opts = {
                         paths = {
-                            vim.fn.stdpath("config") .. "/lib/google-10000-english-no-swears.txt",
-                            vim.fn.stdpath("config") .. "/lib/words_alpha.txt",
+                            vim.fn.stdpath("config") .. "/src/google-10000-english-no-swears.txt",
+                            vim.fn.stdpath("config") .. "/src/words_alpha.txt",
                         },
 
                         spellsuggest = true,

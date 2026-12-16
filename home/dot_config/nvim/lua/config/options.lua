@@ -2,7 +2,7 @@
 local opt = vim.opt
 
 opt.number = true             -- 行番号
-opt.relativenumber = true     -- 相対行番号
+opt.relativenumber = false    -- 相対行番号
 opt.cursorline = true         -- カーソル行の強調表示
 opt.termguicolors = true      -- 24bitカラーの有効化
 opt.signcolumn = "yes"        -- 診断の印の列を常に出す(画面の横揺れ防止)
