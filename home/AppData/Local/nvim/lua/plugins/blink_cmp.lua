@@ -12,9 +12,7 @@ return {
             implementation = "prefer_rust_with_warning",
         },
         -- 関数の引数ヒントの有効化
-        signature = {
-            enabled = true
-        },
+        signature = { enabled = true },
 
         keymap = {
             preset = "enter",
@@ -23,6 +21,15 @@ return {
         },
 
         completion = {
+            menu = {
+              draw = {
+                columns = {
+                  { "kind_icon" },
+                  { "label", "label_description", gap = 1 },
+                },
+              },
+            },
+
             accept = {
                 auto_brackets = {
                     enabled = true,
@@ -106,6 +113,7 @@ return {
                         return vim.fn.getcmdtype() == ":"
                     end,
                 },
+
             },
         },
     },

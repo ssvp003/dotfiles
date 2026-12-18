@@ -34,11 +34,10 @@ map(select, "<Leader>ar", function() require("mini.align").operator({ preview = 
 map(select, "<Leader>al", function() require("mini.align").operator({ preview = true, modifiers = { justify = "left", }, }) end, { desc = "Left" })
 
 -- Git
-map(normal, "<Leader>gg", ":Git", { desc = "Git Command" })
+map(normal, "<Leader>gg", function() Snacks.lazygit() end, { desc = "Git (lazygit)" })
+map(normal, "<Leader>gh", function() Snacks.lazygit.log_file() end, { desc = "History" })
 map(normal, "<Leader>gs", function() Snacks.picker.git_status() end, { desc = "Status" })
 map(normal, "<Leader>gc", "<CMD>Git commit<CR>", { desc = "Commit" })
-map(normal, "<Leader>gl", function() Snacks.lazygit() end, { desc = "Lazygit" })
-map(normal, "<Leader>gh", function() Snacks.picker.git_log() end, { desc = "History" })
 map(normal, "<Leader>gp", function() require("mini.diff").toggle_overlay(0) end, { desc = "Preview" })
 map(select, "<Leader>gr", function() require("mini.diff").operator("reset") end, { desc = "Reset Hunk" })
 map(select, "<Leader>ga", function() require("mini.diff").operator("apply") end, { desc = "Apply Hunk" })

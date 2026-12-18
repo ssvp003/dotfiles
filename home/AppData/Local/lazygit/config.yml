@@ -1,9 +1,11 @@
 os:
   editPreset: "nvim-remote"
+
 git:
   diffRenderers:
     - colorArg: always
       command: delta --true-color=auto --dark --side-by-side --syntax-theme="Sublime Snazzy" --paging=never --line-numbers
+
 gui:
   language: 'ja'
   border: 'rounded'
