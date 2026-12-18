@@ -48,6 +48,7 @@ alias ping='gping'
 alias find='fd'
 alias grep='rg'
 alias od='hexyl'
+alias time='hyperfine'
 
 # ==========================================
 # 5. 起動時実行コマンド
