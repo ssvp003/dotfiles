@@ -4,6 +4,7 @@
 {{- if ne .chezmoi.os "windows" }}
 Documents/
 AppData/
+.wslconfig
 {{- end }}
 
 # Linux以外の場合、以下のファイルを無視
