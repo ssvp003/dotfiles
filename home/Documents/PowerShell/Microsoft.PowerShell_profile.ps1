@@ -48,3 +48,8 @@ function global:ps { procs --pager disable --sortd MEM $args }
 
 # zoxide
 Invoke-Expression (& { (zoxide init powershell --cmd cd | Out-String) })
+
+# mise
+if (Get-Command mise -ErrorAction SilentlyContinue) {
+  (&mise activate pwsh) | Out-String | Invoke-Expression
+}
