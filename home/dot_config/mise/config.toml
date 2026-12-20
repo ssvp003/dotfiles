@@ -1,0 +1,4 @@
+[settings]
+experimental = true
+minimum_release_age = "14d" # 公開直後のバージョンを避ける（サプライチェーン対策の例）
+
