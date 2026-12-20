@@ -12,4 +12,21 @@ return {
             },
         },
     },
+    keys = {
+      {
+        "<M-d>",
+        function()
+          Snacks.terminal("lazydocker", {
+            win = {
+              position = "float",
+              border = "rounded",
+              width = 0.9,
+              height = 0.9,
+            },
+          })
+        end,
+        desc = "lazydocker",
+      },
+    },
+
 }

@@ -2,6 +2,7 @@
 brew "sheldon"
 brew "starship"
 brew "fastfetch"
+brew "mise"
 brew "neovim"
 brew "lazygit"
 brew "yazi"

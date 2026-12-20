@@ -37,7 +37,6 @@ map(select, "<Leader>al", function() require("mini.align").operator({ preview = 
 map(normal, "<Leader>gg", function() Snacks.lazygit() end, { desc = "Git (lazygit)" })
 map(normal, "<Leader>gh", function() Snacks.lazygit.log_file() end, { desc = "History" })
 map(normal, "<Leader>gs", function() Snacks.picker.git_status() end, { desc = "Status" })
-map(normal, "<Leader>gc", "<CMD>Git commit<CR>", { desc = "Commit" })
 map(normal, "<Leader>gp", function() require("mini.diff").toggle_overlay(0) end, { desc = "Preview" })
 map(select, "<Leader>gr", function() require("mini.diff").operator("reset") end, { desc = "Reset Hunk" })
 map(select, "<Leader>ga", function() require("mini.diff").operator("apply") end, { desc = "Apply Hunk" })
