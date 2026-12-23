@@ -12,17 +12,20 @@
 
 shell = "zsh"
 
-[plugins]
+# 遅延読み込み用プラグイン（最初に読み込む）
+[plugins.zsh-defer]
+github = "romkatv/zsh-defer"
 
 [plugins.zsh-autosuggestions]
 github = "zsh-users/zsh-autosuggestions"
 
+# 構文ハイライト（必ず最後に遅延読み込みさせる）
 [plugins.zsh-syntax-highlighting]
 github = "zsh-users/zsh-syntax-highlighting"
 
-[plugins.zsh-completions]
-github = "zsh-users/zsh-completions"
-
+# zsh-defer用のテンプレート定義
+[templates]
+defer = "{{ hooks?.pre | nl }}{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}{{ hooks?.post | nl }}"
 # For example:
 #
 # [plugins.base16]
