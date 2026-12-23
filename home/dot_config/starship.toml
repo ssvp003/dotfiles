@@ -23,7 +23,6 @@ $nodejs\
 $golang\
 $rlang\
 $ruby\
-$typescript\
 [ ](bg:#242936)\
 [ ](fg:#242936)\
 $fill\
@@ -139,11 +138,6 @@ style = 'fg:#ffcd66 bg:#242936'
 
 [ruby]
 symbol = " " # nf-costum-ruby
-format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
-style = 'fg:#ffcd66 bg:#242936'
-
-[typescript]
-symbol = " " # nf-seti-tsconfig
 format = '[  $symbol$version]($style)' # nf-pl-right_soft_divider
 style = 'fg:#ffcd66 bg:#242936'
 
