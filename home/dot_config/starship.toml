@@ -145,23 +145,25 @@ style = 'fg:#ffcd66 bg:#242936'
 
 # ディレクトリ名が以下の「キー」と完全一致した時、対応するアイコン（スタイル付き）に置換します
 [directory.substitutions]
-# よくあるシステム・ユーザーディレクトリ
-"Desktop" = "  Desktop"
+"Desktop" = "󰇅 Desktop"
 "Workspace" = " Workspace"
-"workspace" = " workspace"
 "Downloads" = " Downloads"
 "Documents" = "󱔗 Documents"
 "Music" = " Music"
 "Pictures" = " Pictures"
 "Videos" = "  Videos"
-# 開発・プロジェクト関連
-"GitHub" = " GitHub"
-"github" = " github"
+".config" = " .config"
+"GitHub" = " GitHub"
+".github" = " .github"
+".aws" = " .aws"
+".azure" = " .azure"
+".copilot" = "  .copilot"
+".vscode" = " .vscode"
 "Projects" = " Projects"
+"nvim" = " nvim"
 "src" = "  src"
 "build" = " build"
 "docker" = " docker"
-".config" = " .config"
 "C" = " C"
 "c++" = " C++"
 "C#" = " C#"
@@ -176,8 +178,6 @@ style = 'fg:#ffcd66 bg:#242936'
 "css" = " css"
 "JavaScript" = " JavaScript"
 "TypeScript" = " TypeScript"
-".vscode" = "  .vscode"
-"VSCode" = "  VSCode"
 
 # package モジュールを無効化してプロンプトから完全に非表示にする
 [package]
