@@ -1,3 +1,7 @@
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
+export LS_COLORS="$(vivid generate ayu)"
+
 # ==========================================
 # 1. PATH・環境変数の設定
 # ==========================================
@@ -9,10 +13,6 @@ elif [ -x "/opt/homebrew/bin/brew" ]; then
 elif [ -x "/usr/local/bin/brew" ]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
-
-# パスの重複を防ぐ設定
-typeset -U path PATH fpath FPATH
-export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
 
 # ==========================================
 # 2. Zsh 基本オプション・補完設定
