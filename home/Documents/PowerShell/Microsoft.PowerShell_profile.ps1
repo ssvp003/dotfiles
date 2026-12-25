@@ -1,3 +1,5 @@
+$env:LS_COLORS = (vivid generate ayu)
+
 # Prompt
 function prompt {
     $drive = $pwd.Drive.Name
