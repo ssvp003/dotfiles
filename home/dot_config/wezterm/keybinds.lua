@@ -54,7 +54,7 @@ function M.setup(wezterm, config)
         
         -- 最小化
         {
-            key = 'h',
+            key = 'm',
             mods = 'SUPER',
             action = act.Hide,
         },
