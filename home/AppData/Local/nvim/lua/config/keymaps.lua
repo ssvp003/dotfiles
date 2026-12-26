@@ -1,13 +1,17 @@
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-
--- KeyMaps
 local map = vim.keymap.set
 local normal = "n"
 local visual = "x"
 local select = { "n", "x" }
 local terminal = "t"
+
+-- KeyMaps
+-- basic
+map("i", "jj", "<Esc>", { desc = "Exit insert node" })
+map("n", ";", ":", { desc = "Enter command mode" })
+map("n", "<C-s>", "<cmd>:w<cr>", { desc = "Save file" })
 
 map(normal, "<Leader>w", "<cmd>write<CR>", { desc = "Write" })
 map(normal, "q", "<cmd>quit<CR>", { desc = "Quit" })

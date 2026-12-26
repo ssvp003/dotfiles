@@ -29,15 +29,33 @@ function M.setup(wezterm, config)
 
         -- フルスクリーン
         {
-            key = 'f',
-            mods = 'ALT',
-            action = act.ToggleFullScreen,
+          key = 'Enter',
+          mods = 'ALT',
+          action = act.ToggleFullScreen,
+        },
+
+        {
+          key = '-',
+          mods = 'ALT',
+          action = act.DecreaseFontSize,
+        },
+
+        {
+          key = '=',
+          mods = 'ALT',
+          action = act.IncreaseFontSize,
+        },
+
+        {
+          key = '0',
+          mods = 'ALT',
+          action = act.ResetFontSize,
         },
         
         -- 最小化
         {
-            key = '-',
-            mods = 'ALT',
+            key = 'h',
+            mods = 'SUPER',
             action = act.Hide,
         },
         
@@ -65,16 +83,16 @@ function M.setup(wezterm, config)
 
         -- ドロップダウンメニュー
         {
-            key = 'm',
-            mods = 'LEADER',
+            key = 'M',
+            mods = 'CTRL|SHIFT',
             action = act.ShowLauncherArgs {
                 flags = 'FUZZY|DOMAINS',
             },
         },
 
         {
-            key = 'w',
-            mods = 'LEADER',
+            key = 'W',
+            mods = 'CTRL|SHIFT',
             action = act.ShowLauncherArgs
             {
                 flags = 'FUZZY|WORKSPACES',
